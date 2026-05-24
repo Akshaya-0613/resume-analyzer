@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            background: linear-gradient(
+                    135deg,
+                    #141e30,
+                    #243b55,
+                    #0f2027
+            );
+
+            font-family: Arial, sans-serif;
+            overflow:hidden;
+        }
+
+        .main-container{
+
+            width:450px;
+
+            background: rgba(255,255,255,0.1);
+
+            backdrop-filter: blur(15px);
+
+            border-radius:25px;
+
+            padding:40px;
+
+            box-shadow:0px 0px 30px rgba(0,0,0,0.4);
+
+            text-align:center;
+
+            color:white;
+        }
+
+        .icon{
+
+            font-size:70px;
+            color:#00d4ff;
+
+            margin-bottom:20px;
+        }
+
+        .title{
+
+            font-size:38px;
+            font-weight:bold;
+
+            margin-bottom:10px;
+        }
+
+        .subtitle{
+
+            color:#d1d1d1;
+
+            margin-bottom:30px;
+        }
+
+        .upload-box{
+
+            border:2px dashed #00d4ff;
+
+            border-radius:20px;
+
+            padding:35px;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .upload-box:hover{
+
+            background: rgba(255,255,255,0.1);
+
+            transform:scale(1.02);
+        }
+
+        .upload-icon{
+
+            font-size:55px;
+
+            margin-bottom:15px;
+
+            color:#00ffcc;
+        }
+
+        .upload-text{
+
+            font-size:18px;
+            font-weight:bold;
+        }
+
+        .file-input{
+            display:none;
+        }
+
+        .btn-analyze{
+
+            width:100%;
+
+            margin-top:25px;
+
+            padding:14px;
+
+            border:none;
+
+            border-radius:40px;
+
+            font-size:20px;
+            font-weight:bold;
+
+            background: linear-gradient(
+                    to right,
+                    #00d4ff,
+                    #00ffcc
+            );
+
+            color:black;
+
+            transition:0.3s;
+        }
+
+        .btn-analyze:hover{
+
+            transform:scale(1.03);
+
+            box-shadow:0px 0px 15px #00d4ff;
+        }
+
+        .floating{
+
+            position:absolute;
+
+            border-radius:50%;
+
+            background: rgba(255,255,255,0.08);
+
+            animation: float 8s infinite linear;
+        }
+
+        .circle1{
+            width:120px;
+            height:120px;
+            top:10%;
+            left:10%;
+        }
+
+        .circle2{
+            width:180px;
+            height:180px;
+            bottom:10%;
+            right:10%;
+        }
+
+        .circle3{
+            width:80px;
+            height:80px;
+            top:70%;
+            left:20%;
+        }
+
+        @keyframes float{
+
+            0%{
+                transform:translateY(0px);
+            }
+
+            50%{
+                transform:translateY(-20px);
+            }
+
+            100%{
+                transform:translateY(0px);
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="floating circle1"></div>
+<div class="floating circle2"></div>
+<div class="floating circle3"></div>
+
+<div class="main-container">
+
+    <div class="icon">
+        <i class="fa-solid fa-file-shield"></i>
+    </div>
+
+    <div class="title">
+        AI Resume Analyzer
+    </div>
+
+    <div class="subtitle">
+        Upload your resume and get AI-powered skill analysis instantly
+    </div>
+
+    <form method="post"
+          action="/upload"
+          enctype="multipart/form-data">
+
+        <label for="fileInput" class="upload-box">
+
+            <div class="upload-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+
+            <div class="upload-text">
+                Click to Upload Resume
+            </div>
+
+            <p style="margin-top:10px; color:#ccc;">
+                PDF files only
+            </p>
+
+        </label>
+
+        <input type="file"
+               id="fileInput"
+               name="file"
+               accept=".pdf"
+               class="file-input"
+               required>
+
+        <button type="submit"
+                class="btn-analyze">
+
+            Analyze Resume
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
