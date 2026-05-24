@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: resume-analyzer
+    env: java
+    buildCommand: mvn clean install -DskipTests
+    startCommand: java -jar target/*.jar
